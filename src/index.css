@@ -1,0 +1,45 @@
+@import "@fontsource-variable/outfit";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 6% 95%;
+    --foreground: 240 10% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 7%;
+    --primary: 46 98% 67%;
+    --primary-foreground: 240 10% 7%;
+    --secondary: 240 6% 95%;
+    --secondary-foreground: 240 10% 7%;
+    --muted: 240 6% 95%;
+    --muted-foreground: 240 3% 52%;
+    --accent: 240 6% 93%;
+    --accent-foreground: 240 10% 7%;
+    --destructive: 0 78% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 91%;
+    --input: 240 6% 91%;
+    --ring: 46 98% 67%;
+    --radius: 1.5rem;
+  }
+  * { @apply border-border; -webkit-tap-highlight-color: transparent; }
+  html, body, #root { height: 100%; }
+  body { @apply bg-[#e4e4e8] font-sans text-foreground antialiased; }
+  button { @apply select-none; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+@keyframes nudge { 0%,100% { opacity:.25; transform: translateX(0) } 50% { opacity:1; transform: translateX(3px) } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.chev-1 { animation: nudge 1.2s infinite; }
+.chev-2 { animation: nudge 1.2s .15s infinite; }
+.chev-3 { animation: nudge 1.2s .3s infinite; }
+.rise { animation: rise .35s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .chev-1,.chev-2,.chev-3,.rise { animation: none; } }
