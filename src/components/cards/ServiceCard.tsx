@@ -36,9 +36,7 @@ export default function ServiceCard({ service, compact = false }: ServiceCardPro
       <div className="flex flex-1 flex-col justify-between p-3.5">
         <div>
           <h3 className="text-sm font-semibold text-[#202020] leading-snug">{service.title}</h3>
-          <p className="mt-1 line-clamp-2 text-xs text-[#777777] leading-relaxed">
-            {service.shortDescription}
-          </p>
+          
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
           <Link
