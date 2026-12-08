@@ -25,7 +25,7 @@ export default function ServiceDetail() {
           />
           <div className="p-4">
             <h2 className="text-lg font-semibold text-[#202020]">{service.title}</h2>
-            
+
           </div>
         </div>
 

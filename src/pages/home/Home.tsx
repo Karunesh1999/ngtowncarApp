@@ -67,7 +67,7 @@ export default function Home() {
   return (
     <AppLayout>
       {/* Top Brand Header */}
-      <header className="flex items-center justify-between border-b border-[#E6E3DB] bg-[#F5F5F1] px-4 py-3 text-[#202020]">
+      <header className="flex items-center justify-between border-b border-white/10 bg-[#242424] px-4 py-3 text-white">
         <img
           src={COMPANY_INFO.logo}
           alt="NG Town Car"
@@ -76,9 +76,9 @@ export default function Home() {
         <a
           href={COMPANY_INFO.phoneHref}
           aria-label="Call NG Town Car"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E3DB] bg-white px-3 py-1.5 text-xs font-medium text-[#202020] shadow-sm transition hover:border-[#B9A477] hover:bg-[#ECEBE5]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#B9A477]/35 bg-[#323232] px-3 py-1.5 text-xs font-medium text-[#D6C49A] transition hover:bg-[#B9A477] hover:text-[#242424]"
         >
-          <Phone className="h-3.5 w-3.5 text-[#B9A477]" />
+          <Phone className="h-3.5 w-3.5" />
           <span>Call 24/7</span>
         </a>
       </header>
