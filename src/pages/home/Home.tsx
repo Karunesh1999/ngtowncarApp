@@ -4,7 +4,7 @@ import {
   Plane,
   Car,
   Users,
-  Sparkles,
+  CalendarDays,
   Phone,
   Mail,
   MapPin,
@@ -61,7 +61,7 @@ export default function Home() {
     { label: 'Airport', icon: Plane, to: '/services/airport-car-service' },
     { label: 'Luxury SUV', icon: Car, to: '/services/suv-car-service' },
     { label: 'Group Van', icon: Users, to: '/services/van-transportation' },
-    { label: 'Events', icon: Sparkles, to: '/services/event-transportation' },
+    { label: 'Events', icon: CalendarDays, to: '/services/event-transportation' },
   ];
 
   return (
@@ -101,19 +101,14 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#242424]/90 via-[#242424]/30 to-transparent" />
             <div className="absolute bottom-3 left-4 right-4 text-white">
-              <span className="inline-block rounded-full bg-[#B9A477] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#242424]">
-                {COMPANY_INFO.experience}
-              </span>
+              
               <h2 className="mt-1.5 text-lg font-semibold leading-snug">
                 Luxury Chauffeur & Airport Transfers
               </h2>
             </div>
           </div>
           <div className="p-4">
-            <p className="text-xs leading-relaxed text-[#777777]">
-              Punctual, door-to-door private transportation across Seattle, Sea-Tac Airport,
-              Bellevue, and the Pacific Northwest.
-            </p>
+            
             <div className="mt-4 grid grid-cols-2 gap-2.5">
               <GoldButton onClick={() => navigate('/quote')}>Get a Quote</GoldButton>
               <PrimaryButton onClick={() => navigate('/book')}>Book Now</PrimaryButton>
@@ -192,9 +187,7 @@ export default function Home() {
         <section className="rounded-2xl border border-[#E6E3DB] bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-[#202020]">Why Choose NG Town Car</h2>
-            <Link to="/about" className="text-xs font-semibold text-[#B9A477]">
-              About Us
-            </Link>
+            
           </div>
           <div className="mt-3 space-y-3">
             <div className="flex items-start gap-3">
@@ -227,42 +220,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Customer Reviews Preview */}
-        <section>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#202020]">Client Testimonials</h2>
-            <Link to="/testimonials" className="text-xs font-semibold text-[#B9A477]">
-              Read All
-            </Link>
-          </div>
-          <TestimonialCard item={TESTIMONIALS[0]} />
-        </section>
-
-        {/* Contact Preview */}
-        <section className="rounded-2xl border border-[#E6E3DB] bg-[#242424] p-4 text-white">
-          <h2 className="text-sm font-semibold text-[#D6C49A]">24/7 Dispatch & Support</h2>
-          <p className="mt-1 text-xs text-neutral-300">{COMPANY_INFO.location}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            <a
-              href={COMPANY_INFO.phoneHref}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#B9A477] px-3 py-2 text-xs font-semibold text-[#242424]"
-            >
-              <Phone className="h-3.5 w-3.5" /> {COMPANY_INFO.phone}
-            </a>
-            <a
-              href={COMPANY_INFO.emailHref}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#353535] px-3 py-2 text-xs font-medium text-white"
-            >
-              <Mail className="h-3.5 w-3.5 text-[#D6C49A]" /> Email
-            </a>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#353535] px-3 py-2 text-xs font-medium text-white"
-            >
-              <MapPin className="h-3.5 w-3.5 text-[#D6C49A]" /> Contact
-            </Link>
-          </div>
-        </section>
+        
       </div>
     </AppLayout>
   );
