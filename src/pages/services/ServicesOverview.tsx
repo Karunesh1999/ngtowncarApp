@@ -108,11 +108,11 @@ export default function ServicesOverview() {
           })}
         </div>
 
-        {/* Services Grid or Empty State */}
+        {/* Services List or Empty State */}
         {filteredServices.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-4">
             {filteredServices.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServiceCard key={service.id} service={service} variant="featured" />
             ))}
           </div>
         ) : (
