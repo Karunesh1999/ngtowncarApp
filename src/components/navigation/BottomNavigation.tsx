@@ -10,7 +10,7 @@ const NAV_ITEMS = [
 
 export default function BottomNavigation() {
   return (
-    <div className="pointer-events-none fixed bottom-3 left-0 right-0 z-40 mx-auto max-w-md px-4 pb-safe md:sticky md:bottom-3">
+    <div className="pointer-events-none fixed bottom-1.5 left-0 right-0 z-40 mx-auto max-w-md px-4 pb-safe md:sticky md:bottom-1.5">
       <nav
         aria-label="Primary Navigation"
         className="pointer-events-auto mx-auto w-fit rounded-full border border-black/20 bg-white/90 shadow-[0_8px_28px_rgba(0,0,0,0.12)] backdrop-blur-lg"
