@@ -75,4 +75,5 @@ export interface SavedBooking extends BookingDraft {
   id: string;
   createdAt: string;
   status: 'Saved' | 'Handoff Pending' | 'Quote Requested';
+  paymentMethod?: string;
 }

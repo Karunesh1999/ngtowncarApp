@@ -21,6 +21,7 @@ import LocationSelect from './pages/booking/LocationSelect';
 import SelectVehicle from './pages/booking/SelectVehicle';
 import PassengerInfo from './pages/booking/PassengerInfo';
 import BookingReview from './pages/booking/BookingReview';
+import PaymentMethod from './pages/booking/PaymentMethod';
 import BookingConfirmation from './pages/booking/BookingConfirmation';
 
 import Favorites from './pages/profile/Favorites';
@@ -65,6 +66,7 @@ export default function App() {
           <Route path="/book/vehicle" element={<SelectVehicle />} />
           <Route path="/book/passenger" element={<PassengerInfo />} />
           <Route path="/book/review" element={<BookingReview />} />
+          <Route path="/book/payment" element={<PaymentMethod />} />
           <Route path="/book/confirmation" element={<BookingConfirmation />} />
 
           <Route path="/favorites" element={<Favorites />} />

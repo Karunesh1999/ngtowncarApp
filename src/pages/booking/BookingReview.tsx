@@ -9,14 +9,10 @@ import { GoldButton } from '../../components/common/Buttons';
 
 export default function BookingReview() {
   const navigate = useNavigate();
-  const { bookingDraft, addSavedBooking } = useApp();
+  const { bookingDraft } = useApp();
 
   const handleProceed = () => {
-    const saved = addSavedBooking({
-      ...bookingDraft,
-      status: 'Saved',
-    });
-    navigate('/book/confirmation', { state: { bookingId: saved.id } });
+    navigate('/book/payment');
   };
 
   return (
