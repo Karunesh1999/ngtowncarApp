@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
-import { Calendar, ExternalLink } from 'lucide-react';
+import { Calendar } from 'lucide-react';
 import AppLayout from '../../components/layouts/AppLayout';
 import AppHeader from '../../components/common/AppHeader';
 import { useApp } from '../../context/AppContext';
-import { COMPANY_INFO, VEHICLES } from '../../data/ngtowncar';
+import { VEHICLES } from '../../data/ngtowncar';
 import EmptyState from '../../components/common/EmptyState';
 import { GoldButton } from '../../components/common/Buttons';
 
@@ -43,14 +43,6 @@ export default function MyBookings() {
                 <p className="text-xs text-[#777777]">
                   {b.date} at {b.time} • {vehicle?.name}
                 </p>
-                <a
-                  href={COMPANY_INFO.bookingHandoffUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 pt-1 text-xs font-semibold text-[#242424] hover:text-[#B9A477]"
-                >
-                  Finalize on ngtowncar.com <ExternalLink className="h-3.5 w-3.5" />
-                </a>
               </div>
             );
           })

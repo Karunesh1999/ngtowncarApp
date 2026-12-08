@@ -31,21 +31,27 @@ export default function Contact() {
         <div className="grid grid-cols-2 gap-3">
           <a
             href={COMPANY_INFO.phoneHref}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#E6E3DB] bg-[#242424] p-4 text-center text-white shadow-sm"
+            className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#242424] bg-[#242424] px-3 py-4 text-center text-white shadow-sm transition-transform active:scale-[0.98]"
           >
-            <Phone className="h-5 w-5 text-[#D6C49A]" />
-            <span className="text-xs font-semibold">Call Now</span>
-            <span className="text-[11px] text-neutral-300">{COMPANY_INFO.phone}</span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10">
+              <Phone className="h-4.5 w-4.5 text-[#D6C49A]" />
+            </div>
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold tracking-wide">Call Now</p>
+              <p className="text-[11px] text-neutral-300">{COMPANY_INFO.phone}</p>
+            </div>
           </a>
           <a
             href={COMPANY_INFO.emailHref}
-            className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[#E6E3DB] bg-white p-4 text-center text-[#202020] shadow-sm"
+            className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-[#E6E3DB] bg-white px-3 py-4 text-center text-[#202020] shadow-sm transition-transform active:scale-[0.98]"
           >
-            <Mail className="h-5 w-5 text-[#B9A477]" />
-            <span className="text-xs font-semibold">Email Support</span>
-            <span className="truncate max-w-full text-[11px] text-[#777777]">
-              {COMPANY_INFO.email}
-            </span>
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F5F5F1]">
+              <Mail className="h-4.5 w-4.5 text-[#B9A477]" />
+            </div>
+            <div className="w-full space-y-0.5">
+              <p className="text-xs font-semibold tracking-wide">Email Support</p>
+              <p className="truncate text-[11px] text-[#777777]">{COMPANY_INFO.email}</p>
+            </div>
           </a>
         </div>
 
