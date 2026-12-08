@@ -40,12 +40,20 @@ export default function ServiceCard({ service, compact = false }: ServiceCardPro
             {service.shortDescription}
           </p>
         </div>
-        <Link
-          to={`/services/${service.slug}`}
-          className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#B9A477] hover:text-[#242424]"
-        >
-          Learn More <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <Link
+            to={`/services/${service.slug}`}
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#B9A477] hover:text-[#242424]"
+          >
+            Learn More <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+          <Link
+            to="/book"
+            className="rounded-lg bg-[#242424] px-2.5 py-1 text-[11px] font-semibold text-[#D6C49A] transition hover:bg-[#3a3a3a]"
+          >
+            Book
+          </Link>
+        </div>
       </div>
     </div>
   );
