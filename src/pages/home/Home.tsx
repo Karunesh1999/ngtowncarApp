@@ -67,7 +67,7 @@ export default function Home() {
   return (
     <AppLayout>
       {/* Top Brand Header */}
-      <header className="flex items-center justify-between border-b border-white/10 bg-[#242424] px-4 py-3 text-white">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#242424] px-4 py-3 text-white">
         <img
           src={COMPANY_INFO.logo}
           alt="NG Town Car"

@@ -23,15 +23,7 @@ export default function About() {
             <h2 className="text-base font-semibold text-[#202020]">
               Over 20 Years of Seattle Chauffeur Excellence
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#777777]">
-              NG Town Car is a premier private transportation company based in Lynnwood, WA,
-              serving Greater Seattle, Sea-Tac International Airport, Bellevue, Everett, Tacoma,
-              and cross-border trips to Vancouver, BC.
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-[#777777]">
-              For more than two decades, we have built our reputation on punctuality, safety,
-              spotless luxury vehicles, and courteous, knowledgeable chauffeurs.
-            </p>
+            
           </div>
         </div>
 
