@@ -123,7 +123,7 @@ export default function MyBookings() {
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-[#B9A477]">{b.id}</span>
                   <span className="rounded-full bg-[#ECEBE5] px-2.5 py-0.5 text-[10px] font-medium text-[#202020]">
-                    {b.status}
+                    {b.status === 'Handoff Pending' ? 'Saved' : b.status}
                   </span>
                 </div>
                 <p className="text-sm font-semibold text-[#202020]">

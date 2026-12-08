@@ -14,7 +14,7 @@ export default function BookingReview() {
   const handleProceed = () => {
     const saved = addSavedBooking({
       ...bookingDraft,
-      status: 'Handoff Pending',
+      status: 'Saved',
     });
     navigate('/book/confirmation', { state: { bookingId: saved.id } });
   };

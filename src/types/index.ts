@@ -74,5 +74,5 @@ export interface BookingDraft {
 export interface SavedBooking extends BookingDraft {
   id: string;
   createdAt: string;
-  status: 'Handoff Pending' | 'Quote Requested';
+  status: 'Saved' | 'Handoff Pending' | 'Quote Requested';
 }
