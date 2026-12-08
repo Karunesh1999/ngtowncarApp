@@ -70,7 +70,7 @@ export default function BookingReview() {
           </ul>
         </div>
 
-        <GoldButton onClick={handleProceed}>Continue to Official Booking</GoldButton>
+        <GoldButton onClick={handleProceed}>Continue to  Booking</GoldButton>
       </div>
     </AppLayout>
   );

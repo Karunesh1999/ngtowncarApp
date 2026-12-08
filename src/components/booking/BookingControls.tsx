@@ -1,6 +1,7 @@
 import { Minus, Plus, MapPin, Calendar, Clock, Users, Briefcase, Car } from 'lucide-react';
 import { BookingDraft } from '../../types';
 import { VEHICLES } from '../../data/ngtowncar';
+import { calculateEstimatedFare } from '../../utils/fareCalculator';
 
 interface CounterControlProps {
   label: string;
@@ -79,6 +80,7 @@ export function LocationField({ label, value, placeholder, onClick }: LocationFi
 
 export function BookingSummaryCard({ draft }: { draft: BookingDraft }) {
   const vehicle = VEHICLES.find((v) => v.id === draft.vehicleId) || VEHICLES[0];
+  const fare = calculateEstimatedFare(draft);
 
   return (
     <div className="rounded-2xl border border-[#E6E3DB] bg-white p-4 shadow-sm space-y-3">
@@ -128,6 +130,29 @@ export function BookingSummaryCard({ draft }: { draft: BookingDraft }) {
       <div className="flex items-center gap-2 border-t border-[#E6E3DB] pt-2.5 text-xs">
         <Car className="h-4 w-4 text-[#B9A477]" />
         <span className="font-semibold text-[#202020]">{vehicle.name}</span>
+      </div>
+
+      <div className="space-y-1.5 border-t border-[#E6E3DB] pt-2.5 text-xs">
+        <div className="flex items-center justify-between text-[#777777]">
+          <span>Base Fare ({fare.matchedZone})</span>
+          <span>${fare.baseFare}</span>
+        </div>
+        {fare.vehicleUpgrade > 0 && (
+          <div className="flex items-center justify-between text-[#777777]">
+            <span>Vehicle Upgrade</span>
+            <span>+${fare.vehicleUpgrade}</span>
+          </div>
+        )}
+        {fare.nightSurcharge > 0 && (
+          <div className="flex items-center justify-between text-[#777777]">
+            <span>Night Surcharge (11 PM–5 AM)</span>
+            <span>+${fare.nightSurcharge}</span>
+          </div>
+        )}
+        <div className="flex items-center justify-between pt-1 text-sm font-semibold text-[#202020]">
+          <span>Estimated Total</span>
+          <span className="text-[#B9A477]">${fare.total}</span>
+        </div>
       </div>
     </div>
   );
