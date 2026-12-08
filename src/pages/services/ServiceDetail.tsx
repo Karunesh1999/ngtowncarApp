@@ -18,14 +18,16 @@ export default function ServiceDetail() {
 
       <div className="space-y-5 p-4">
         <div className="overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white shadow-sm">
-          <img
-            src={service.image}
-            alt={service.title}
-            className="h-48 w-full object-cover"
-          />
-          <div className="p-4">
-            <h2 className="text-lg font-semibold text-[#202020]">{service.title}</h2>
-
+          <div className="relative h-52 w-full">
+            <img
+              src={service.image}
+              alt={service.title}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-4">
+              <h2 className="text-xl font-bold tracking-tight text-white">{service.title}</h2>
+            </div>
           </div>
         </div>
 
