@@ -58,15 +58,15 @@ export default function BookingReview() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E6E3DB] bg-[#ECEBE5] p-4">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#202020]">
-            <Info className="h-4 w-4 text-[#B9A477]" />
-            <span>Fare & Surcharge Notice</span>
+        <div className="rounded-2xl border border-[#E6E3DB] bg-[#ECEBE5] p-3.5">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#202020]">
+            <Info className="h-3.5 w-3.5 text-[#B9A477]" />
+            <span>Fare &amp; Surcharge Notes</span>
           </div>
-          <ul className="mt-2 space-y-1 text-[11px] text-[#777777]">
-            {PRICING_CONDITIONS.slice(0, 5).map((c, i) => (
-              <li key={i}>• {c}</li>
-            ))}
+          <ul className="mt-2 space-y-1 text-[11px] leading-snug text-[#777777]">
+            <li>• Rates cover Town Car (up to 3 passengers).</li>
+            <li>• SUV &amp; Van upgrades carry additional charges.</li>
+            <li>• Excludes 20% gratuity &amp; \$20 night fee (11 PM–5 AM).</li>
           </ul>
         </div>
 

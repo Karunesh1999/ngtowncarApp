@@ -40,25 +40,22 @@ export default function VehicleCard({ vehicle, selected, onSelect }: VehicleCard
       </div>
 
       <div className="p-4">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <h3 className="text-base font-semibold text-[#202020]">{vehicle.name}</h3>
-            <p className="mt-1 text-xs text-[#777777] leading-relaxed">{vehicle.description}</p>
-          </div>
-        </div>
+        <h3 className="text-base font-semibold tracking-tight text-[#202020]">
+          {vehicle.name}
+        </h3>
 
-        <div className="mt-3 flex flex-wrap gap-3 text-xs text-[#202020]">
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ECEBE5] px-2.5 py-1 font-medium">
-            <Users className="h-3.5 w-3.5 text-[#B9A477]" />
-            {vehicle.passengers}
+        <div className="mt-2.5 grid grid-cols-2 gap-2 text-[11px] text-[#202020]">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5F5F1] px-2.5 py-1.5 font-medium">
+            <Users className="h-3.5 w-3.5 shrink-0 text-[#B9A477]" />
+            <span className="truncate">{vehicle.passengers}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#ECEBE5] px-2.5 py-1 font-medium">
-            <Briefcase className="h-3.5 w-3.5 text-[#B9A477]" />
-            {vehicle.luggage}
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F5F5F1] px-2.5 py-1.5 font-medium">
+            <Briefcase className="h-3.5 w-3.5 shrink-0 text-[#B9A477]" />
+            <span className="truncate">{vehicle.luggage}</span>
           </span>
         </div>
 
-        <p className="mt-2.5 text-xs font-medium text-[#B9A477]">{vehicle.fareNote}</p>
+        <p className="mt-2.5 text-xs leading-relaxed text-[#777777]">{vehicle.fareNote}</p>
 
         <div className="mt-4 flex items-center gap-2">
           {onSelect ? (

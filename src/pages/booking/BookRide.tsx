@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Calendar, Clock, Plane } from 'lucide-react';
+import { DatePicker } from '../../components/ui/date-picker';
+import { TimePicker } from '../../components/ui/time-picker';
 import AppLayout from '../../components/layouts/AppLayout';
 import AppHeader from '../../components/common/AppHeader';
 import { useApp } from '../../context/AppContext';
@@ -71,29 +73,29 @@ export default function BookRide() {
         </div>
 
         {/* Date & Time */}
-        <div className="grid grid-cols-2 gap-2.5">
-          <label className="flex flex-col rounded-2xl border border-[#E6E3DB] bg-white px-3.5 py-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="flex flex-col rounded-2xl border border-[#E6E3DB] bg-white px-3.5 py-2.5">
             <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#777777]">
               <Calendar className="h-3.5 w-3.5 text-[#B9A477]" /> Date
             </span>
-            <input
-              type="date"
+            <DatePicker
               value={bookingDraft.date}
-              onChange={(e) => updateBookingDraft({ date: e.target.value })}
-              className="mt-1 bg-transparent text-sm font-medium text-[#202020] outline-none"
+              onChange={(date) => updateBookingDraft({ date })}
+              showIcon={false}
+              className="mt-1 bg-transparent text-sm font-medium text-[#202020]"
             />
-          </label>
-          <label className="flex flex-col rounded-2xl border border-[#E6E3DB] bg-white px-3.5 py-2.5">
+          </div>
+          <div className="flex flex-col rounded-2xl border border-[#E6E3DB] bg-white px-3.5 py-2.5">
             <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[#777777]">
               <Clock className="h-3.5 w-3.5 text-[#B9A477]" /> Time
             </span>
-            <input
-              type="time"
+            <TimePicker
               value={bookingDraft.time}
-              onChange={(e) => updateBookingDraft({ time: e.target.value })}
-              className="mt-1 bg-transparent text-sm font-medium text-[#202020] outline-none"
+              onChange={(time) => updateBookingDraft({ time })}
+              showIcon={false}
+              className="mt-1 bg-transparent text-sm font-medium text-[#202020]"
             />
-          </label>
+          </div>
         </div>
 
         {/* Counters */}

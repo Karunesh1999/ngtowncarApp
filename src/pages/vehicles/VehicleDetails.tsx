@@ -30,9 +30,7 @@ export default function VehicleDetails() {
           />
           <div className="p-4">
             <h2 className="text-lg font-semibold text-[#202020]">{vehicle.name}</h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#777777]">
-              {vehicle.description}
-            </p>
+            
             <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#ECEBE5] px-3 py-1.5 font-medium">
                 <Users className="h-3.5 w-3.5 text-[#B9A477]" />

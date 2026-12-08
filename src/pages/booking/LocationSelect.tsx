@@ -13,9 +13,7 @@ export default function LocationSelect() {
   const navigate = useNavigate();
   const { bookingDraft, updateBookingDraft } = useApp();
 
-  const initialValue =
-    field === 'pickup' ? bookingDraft.pickupLocation : bookingDraft.dropoffLocation;
-  const [query, setQuery] = useState(initialValue);
+  const [query, setQuery] = useState('');
 
   const filtered = SUGGESTED_LOCATIONS.filter((loc) =>
     loc.label.toLowerCase().includes(query.toLowerCase())

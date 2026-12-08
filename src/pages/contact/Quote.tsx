@@ -4,6 +4,14 @@ import AppLayout from '../../components/layouts/AppLayout';
 import AppHeader from '../../components/common/AppHeader';
 import { COMPANY_INFO, VEHICLES } from '../../data/ngtowncar';
 import { GoldButton } from '../../components/common/Buttons';
+import { DatePicker } from '../../components/ui/date-picker';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../components/ui/select';
 
 export default function Quote() {
   const [name, setName] = useState('');
@@ -96,23 +104,24 @@ export default function Quote() {
               onChange={(e) => setDropoff(e.target.value)}
               className="w-full rounded-xl border border-[#E6E3DB] bg-[#F5F5F1] px-3.5 py-2.5 text-sm outline-none focus:border-[#B9A477]"
             />
-            <input
-              type="date"
+            <DatePicker
               value={date}
-              onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-[#E6E3DB] bg-[#F5F5F1] px-3.5 py-2.5 text-sm outline-none focus:border-[#B9A477]"
+              onChange={setDate}
+              placeholder="Select travel date"
+              className="w-full rounded-xl border border-[#E6E3DB] bg-[#F5F5F1] px-3.5 py-2.5 text-sm focus:border-[#B9A477]"
             />
-            <select
-              value={vehicleId}
-              onChange={(e) => setVehicleId(e.target.value)}
-              className="w-full rounded-xl border border-[#E6E3DB] bg-[#F5F5F1] px-3.5 py-2.5 text-sm outline-none focus:border-[#B9A477]"
-            >
-              {VEHICLES.map((v) => (
-                <option key={v.id} value={v.id}>
-                  {v.name} ({v.passengers})
-                </option>
-              ))}
-            </select>
+            <Select value={vehicleId} onValueChange={setVehicleId}>
+              <SelectTrigger>
+                <SelectValue placeholder="Select a vehicle" />
+              </SelectTrigger>
+              <SelectContent>
+                {VEHICLES.map((v) => (
+                  <SelectItem key={v.id} value={v.id}>
+                    {v.name} ({v.passengers})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <textarea
               rows={3}
               placeholder="Additional requirements (flight info, stops, child seats...)"

@@ -67,26 +67,19 @@ export default function Home() {
   return (
     <AppLayout>
       {/* Top Brand Header */}
-      <header className="flex items-center justify-between bg-[#242424] px-4 py-3.5 text-white">
-        <div className="flex items-center gap-3">
-          <img
-            src={COMPANY_INFO.logo}
-            alt="NG Town Car"
-            className="h-10 w-10 rounded-xl bg-white object-contain p-1"
-          />
-          <div>
-            <h1 className="text-base font-semibold tracking-tight text-white">
-              {COMPANY_INFO.name}
-            </h1>
-            <p className="text-[11px] text-[#D6C49A]">Seattle Private Chauffeur</p>
-          </div>
-        </div>
+      <header className="flex items-center justify-between border-b border-white/10 bg-[#242424] px-4 py-3 text-white">
+        <img
+          src={COMPANY_INFO.logo}
+          alt="NG Town Car"
+          className="h-11 w-auto rounded-lg object-contain"
+        />
         <a
           href={COMPANY_INFO.phoneHref}
           aria-label="Call NG Town Car"
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-[#353535] text-[#D6C49A] transition hover:bg-[#B9A477] hover:text-[#242424]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#B9A477]/35 bg-[#323232] px-3 py-1.5 text-xs font-medium text-[#D6C49A] transition hover:bg-[#B9A477] hover:text-[#242424]"
         >
-          <Phone className="h-4 w-4" />
+          <Phone className="h-3.5 w-3.5" />
+          <span>Call 24/7</span>
         </a>
       </header>
 
@@ -138,33 +131,33 @@ export default function Home() {
         <section className="grid grid-cols-2 gap-2.5">
           <Link
             to="/rates"
-            className="flex items-center justify-between rounded-2xl border border-[#E6E3DB] bg-white p-3.5 shadow-sm transition hover:border-[#B9A477]"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm transition hover:border-[#B9A477]"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECEBE5]">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#ECEBE5]">
                 <DollarSign className="h-4 w-4 text-[#B9A477]" />
               </div>
-              <div>
-                <p className="text-xs font-semibold text-[#202020]">SeaTac Rates</p>
-                <p className="text-[10px] text-[#777777]">City & ZIP lookup</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-[#202020]">SeaTac Rates</p>
+                <p className="truncate text-[10px] text-[#777777]">City & ZIP lookup</p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#777777]" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[#777777]" />
           </Link>
           <Link
             to="/vehicles"
-            className="flex items-center justify-between rounded-2xl border border-[#E6E3DB] bg-white p-3.5 shadow-sm transition hover:border-[#B9A477]"
+            className="flex items-center justify-between gap-1.5 rounded-2xl border border-[#E6E3DB] bg-white p-3 shadow-sm transition hover:border-[#B9A477]"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#ECEBE5]">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#ECEBE5]">
                 <Car className="h-4 w-4 text-[#B9A477]" />
               </div>
-              <div>
-                <p className="text-xs font-semibold text-[#202020]">Our Fleet</p>
-                <p className="text-[10px] text-[#777777]">Sedans, SUVs, Vans</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-[#202020]">Our Fleet</p>
+                <p className="truncate text-[10px] text-[#777777]">Sedans, SUVs, Vans</p>
               </div>
             </div>
-            <ChevronRight className="h-4 w-4 text-[#777777]" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-[#777777]" />
           </Link>
         </section>
 

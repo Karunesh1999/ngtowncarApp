@@ -38,16 +38,16 @@ export default function ServiceCard({ service, compact = false }: ServiceCardPro
           <h3 className="text-sm font-semibold text-[#202020] leading-snug">{service.title}</h3>
           
         </div>
-        <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="mt-3 flex items-center justify-between gap-1.5">
           <Link
             to={`/services/${service.slug}`}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#B9A477] hover:text-[#242424]"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[11px] font-semibold text-[#B9A477] hover:text-[#242424]"
           >
-            Learn More <ArrowRight className="h-3.5 w-3.5" />
+            Learn More <ArrowRight className="h-3 w-3 shrink-0" />
           </Link>
           <Link
             to="/book"
-            className="rounded-lg bg-[#242424] px-2.5 py-1 text-[11px] font-semibold text-[#D6C49A] transition hover:bg-[#3a3a3a]"
+            className="shrink-0 rounded-lg bg-[#242424] px-2.5 py-1 text-[11px] font-semibold text-[#D6C49A] transition hover:bg-[#3a3a3a]"
           >
             Book
           </Link>
