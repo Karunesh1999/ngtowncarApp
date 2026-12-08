@@ -1,70 +1,70 @@
-import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect, type ReactNode } from "react";
-import { DesktopDeviceFrame } from "@/layout/DesktopDeviceFrame";
-import PhoneShell from "@/components/PhoneShell";
-import TabLayout from "@/components/TabLayout";
-import { useStore } from "@/lib/store";
-import About from "@/pages/About";
-import Booking from "@/pages/Booking";
-import BookingConfirmed from "@/pages/BookingConfirmed";
-import Contact from "@/pages/Contact";
-import EditProfile from "@/pages/EditProfile";
-import Favorites from "@/pages/Favorites";
-import Home from "@/pages/Home";
-import Login from "@/pages/Login";
-import Messages from "@/pages/Messages";
-import Notifications from "@/pages/Notifications";
-import Profile from "@/pages/Profile";
-import Rates from "@/pages/Rates";
-import ServiceDetail from "@/pages/ServiceDetail";
-import Services from "@/pages/Services";
-import TripDetail from "@/pages/TripDetail";
-import Trips from "@/pages/Trips";
-import VehicleDetails from "@/pages/VehicleDetails";
-import Welcome from "@/pages/Welcome";
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
 
-function Guard({ children }: { children: ReactNode }) {
-  const { onboarded, signedIn } = useStore();
-  if (!onboarded) return <Navigate to="/welcome" replace />;
-  if (!signedIn) return <Navigate to="/login" replace />;
-  return <>{children}</>;
-}
+import Home from './pages/home/Home';
+import About from './pages/about/About';
+import Testimonials from './pages/testimonials/Testimonials';
+import Contact from './pages/contact/Contact';
+import FAQ from './pages/contact/FAQ';
+import Quote from './pages/contact/Quote';
 
-function ScrollTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { document.querySelectorAll(".overflow-y-auto").forEach((el) => (el.scrollTop = 0)); }, [pathname]);
-  return null;
-}
+import ServicesOverview from './pages/services/ServicesOverview';
+import ServiceDetail from './pages/services/ServiceDetail';
+
+import VehicleCategories from './pages/vehicles/VehicleCategories';
+import VehicleDetails from './pages/vehicles/VehicleDetails';
+import RatesOverview from './pages/rates/RatesOverview';
+
+import BookRide from './pages/booking/BookRide';
+import LocationSelect from './pages/booking/LocationSelect';
+import SelectVehicle from './pages/booking/SelectVehicle';
+import PassengerInfo from './pages/booking/PassengerInfo';
+import BookingReview from './pages/booking/BookingReview';
+import BookingConfirmation from './pages/booking/BookingConfirmation';
+
+import Favorites from './pages/profile/Favorites';
+import Profile from './pages/profile/Profile';
+import MyBookings from './pages/profile/MyBookings';
+import EditProfile from './pages/profile/EditProfile';
+import Settings from './pages/profile/Settings';
+import Auth from './pages/authentication/Auth';
 
 export default function App() {
   return (
-    <DesktopDeviceFrame>
-      <ScrollTop />
-      <Routes>
-        <Route element={<PhoneShell />}>
-          <Route path="/welcome" element={<Welcome />} />
-          <Route path="/login" element={<Login />} />
-          <Route element={<Guard><TabLayout /></Guard>}>
-            <Route index element={<Home />} />
-            <Route path="rates" element={<Rates />} />
-            <Route path="trips" element={<Trips />} />
-            <Route path="favorites" element={<Favorites />} />
-            <Route path="profile" element={<Profile />} />
-          </Route>
-          <Route path="vehicle/:id" element={<Guard><VehicleDetails /></Guard>} />
-          <Route path="book" element={<Guard><Booking /></Guard>} />
-          <Route path="book/confirmed/:id" element={<Guard><BookingConfirmed /></Guard>} />
-          <Route path="trips/:id" element={<Guard><TripDetail /></Guard>} />
-          <Route path="services" element={<Guard><Services /></Guard>} />
-          <Route path="services/:id" element={<Guard><ServiceDetail /></Guard>} />
-          <Route path="profile/edit" element={<Guard><EditProfile /></Guard>} />
-          <Route path="notifications" element={<Guard><Notifications /></Guard>} />
-          <Route path="messages" element={<Guard><Messages /></Guard>} />
-          <Route path="contact" element={<Guard><Contact /></Guard>} />
-          <Route path="about" element={<Guard><About /></Guard>} />
+    <AppProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/quote" element={<Quote />} />
+
+          <Route path="/services" element={<ServicesOverview />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+
+          <Route path="/vehicles" element={<VehicleCategories />} />
+          <Route path="/vehicles/:id" element={<VehicleDetails />} />
+          <Route path="/rates" element={<RatesOverview />} />
+
+          <Route path="/book" element={<BookRide />} />
+          <Route path="/book/location" element={<LocationSelect />} />
+          <Route path="/book/vehicle" element={<SelectVehicle />} />
+          <Route path="/book/passenger" element={<PassengerInfo />} />
+          <Route path="/book/review" element={<BookingReview />} />
+          <Route path="/book/confirmation" element={<BookingConfirmation />} />
+
+          <Route path="/favorites" element={<Favorites />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/bookings" element={<MyBookings />} />
+          <Route path="/profile/edit" element={<EditProfile />} />
+          <Route path="/profile/settings" element={<Settings />} />
+          <Route path="/auth" element={<Auth />} />
+
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </DesktopDeviceFrame>
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
