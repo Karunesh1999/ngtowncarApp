@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Heart } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ServiceItem } from '../../types';
-import { useApp } from '../../context/AppContext';
 
 interface ServiceCardProps {
   service: ServiceItem;
@@ -14,9 +13,6 @@ export default function ServiceCard({
   compact = false,
   variant = 'default',
 }: ServiceCardProps) {
-  const { favoriteServiceIds, toggleFavoriteService } = useApp();
-  const isFav = favoriteServiceIds.includes(service.id);
-
   if (variant === 'featured') {
     return (
       <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E6E3DB] bg-white shadow-sm transition hover:shadow-md">
@@ -27,17 +23,6 @@ export default function ServiceCard({
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
             loading="lazy"
           />
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              toggleFavoriteService(service.id);
-            }}
-            aria-label={isFav ? `Remove ${service.title} from favorites` : `Save ${service.title} to favorites`}
-            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-[#202020] shadow-sm backdrop-blur-sm transition hover:bg-white"
-          >
-            <Heart className={`h-4 w-4 ${isFav ? 'fill-[#B9A477] text-[#B9A477]' : 'text-[#B9A477]'}`} />
-          </button>
         </div>
         <div className="flex flex-1 flex-col justify-between p-4">
           <div className="space-y-1.5">
@@ -76,17 +61,6 @@ export default function ServiceCard({
           className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           loading="lazy"
         />
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            toggleFavoriteService(service.id);
-          }}
-          aria-label={isFav ? `Remove ${service.title} from favorites` : `Save ${service.title} to favorites`}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#202020] shadow-sm backdrop-blur-sm transition hover:bg-white"
-        >
-          <Heart className={`h-4 w-4 ${isFav ? 'fill-[#B9A477] text-[#B9A477]' : 'text-[#777777]'}`} />
-        </button>
       </div>
       <div className="flex flex-1 flex-col justify-between p-3.5">
         <div>
