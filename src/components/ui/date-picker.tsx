@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { format, parseISO, isValid } from 'date-fns';
+import { format, parseISO, isValid, startOfToday } from 'date-fns';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from './popover';
 import { Calendar } from './calendar';
@@ -41,6 +41,7 @@ export function DatePicker({
         <Calendar
           mode="single"
           selected={selectedDate}
+          disabled={{ before: startOfToday() }}
           onSelect={(date) => {
             if (date) {
               onChange(format(date, 'yyyy-MM-dd'));
