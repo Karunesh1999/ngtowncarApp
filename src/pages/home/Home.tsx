@@ -20,15 +20,17 @@ import ServiceCard from '../../components/cards/ServiceCard';
 import TestimonialCard from '../../components/cards/TestimonialCard';
 import { GoldButton, PrimaryButton } from '../../components/common/Buttons';
 
+let hasShownSplash = false;
+
 export default function Home() {
   const navigate = useNavigate();
-  const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem('ng_splash_seen'));
+  const [showSplash, setShowSplash] = useState(() => !hasShownSplash);
 
   useEffect(() => {
     if (showSplash) {
       const timer = setTimeout(() => {
         setShowSplash(false);
-        sessionStorage.setItem('ng_splash_seen', '1');
+        hasShownSplash = true;
       }, 1200);
       return () => clearTimeout(timer);
     }
@@ -37,7 +39,7 @@ export default function Home() {
   if (showSplash) {
     return (
       <AppLayout hideBottomNav>
-        <div className="flex min-h-[85vh] flex-col items-center justify-center bg-[#242424] px-6 text-center text-white">
+        <div className="flex min-h-full flex-1 flex-col items-center justify-center bg-[#242424] px-6 text-center text-white">
           <img
             src={COMPANY_INFO.logo}
             alt="NG Town Car Logo"

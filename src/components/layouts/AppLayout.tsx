@@ -11,7 +11,7 @@ export default function AppLayout({ children, hideBottomNav = false }: AppLayout
   return (
     <DesktopDeviceFrame>
       <div className="flex min-h-full flex-col bg-[#F5F5F1] text-[#202020]">
-        <main className={`flex-1 ${hideBottomNav ? 'pb-6' : 'pb-24'}`}>{children}</main>
+        <main className={`flex flex-1 flex-col ${hideBottomNav ? '' : 'pb-24'}`}>{children}</main>
         {!hideBottomNav && <BottomNavigation />}
       </div>
     </DesktopDeviceFrame>
